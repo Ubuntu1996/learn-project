@@ -3,7 +3,7 @@ name: learn-project
 description: >-
   Help a software engineer learn a GitHub project or unfamiliar repository through
   an evidence-based walkthrough of its purpose, alternatives and differentiation,
-  usage, architecture, code structure, execution paths, and design trade-offs.
+  usage, and architecture, grounded in inspected code and useful diagrams.
   Default to bilingual explanations with English above the matching Chinese.
   Use for requests such as "help me learn this project", "explain this repository",
   or "walk me through this codebase". Use clear explanations, code evidence, and
@@ -12,17 +12,26 @@ description: >-
 
 # Learn a Project
 
-Build a useful mental model, verify it through one real execution path, then test
-understanding with a small change plan. Do not attempt to summarize every file.
+Build a useful mental model of what the project does, how it differs from
+alternatives, how to use it, and how its main parts fit together. Support important
+architecture claims with inspected source evidence, without cataloguing every file.
 This workflow does not require a pre-existing knowledge graph.
+
+## Scope
+
+Cover **purpose, differentiation, usage, and architecture** only. The workflow ends
+after architecture. Do not append a code map, execution trace, design review,
+development guide, practice exercise, or understanding check, including as
+appendices or renamed sections. Code citations and brief component-interaction
+explanations remain part of architecture; they are not extra learning stages.
 
 ## Default context
 
 - The user is a software engineer exploring projects to learn from them. Explain
   project-specific concepts clearly; do not teach basic programming unnecessarily.
-- Default goal: understand functionality, differentiation, architecture, code,
-  execution, and design trade-offs. Honor a supplied goal, background, focus,
-  language preference, or time budget instead of asking the user to repeat them.
+- Default goal: understand purpose, differentiation, realistic usage, and
+  architecture. Honor a supplied goal, background, focus, language preference, or
+  time budget instead of asking the user to repeat them.
 - Use the repository path or URL supplied in the request or current conversation.
   If absent, use a clearly established active project; otherwise ask for it. Never
   mistake a general workspace or this skill's installation directory for the project.
@@ -30,22 +39,22 @@ This workflow does not require a pre-existing knowledge graph.
   ask for a local checkout only when necessary. Do not claim to have inspected
   files that were unavailable.
 - For a large monorepo, give a brief whole-project orientation and choose one
-  relevant package or workflow for depth. State that scope.
+  relevant package or use case for architectural depth. State that scope.
 
 ## Architecture output reference
 
 For a full walkthrough or an architecture-focused explanation, read
-[the architecture output pattern](references/architecture-output.md) and
-[the Paseo architecture example](references/paseo-architecture-illustrated.md)
-in full before outlining, unless already read in the current context. Resolve
-these paths relative to this skill's directory. Short follow-ups do not require
-a full guide or rereading the entire example.
+[the architecture output pattern](references/architecture-output.md) and the relevant
+architecture sections of [the Paseo example](references/paseo-architecture-illustrated.md)
+before outlining. Resolve these paths relative to this skill's directory. Reuse
+material already read in the current context; short follow-ups do not require a
+full guide or rereading the entire example.
 
 Use the example's outside-in teaching style: a short version and vocabulary,
-system context, internal organization, one complete workflow, focused subsystem
-explanations, then relevant state, failures, code maps and next-reading routes.
-Start substantial concepts with **In simple words**, explain mechanisms and
-consequences, and keep useful diagrams and inspected code pointers beside the text.
+system context, internal organization, component boundaries and responsibilities,
+and relevant state or dependencies. Start substantial concepts with **In simple
+words**, explain relationships, and keep useful diagrams and inspected source
+citations beside the text. The example's broader chapters do not extend the scope.
 
 This is a presentation reference, not evidence about the target or a fixed
 25-chapter template. Do not copy Paseo facts, paths, commands or security claims.
@@ -66,9 +75,9 @@ the user to confirm the bilingual format before proceeding.
   breaks or `<br>` so pairs render vertically, including within list items. Do
   not use side-by-side bilingual columns or a complete English report followed
   by a Chinese report.
-- Apply this throughout **all stages 1-10**, including progress updates, caveats,
-  next actions, self-check questions, the answer key, interactive feedback when
-  requested, and saved learning notes. Do not translate only the final summary.
+- Apply this throughout **all four stages**, including progress updates, caveats,
+  figure captions, source explanations, and saved learning notes. Do not translate
+  only the final summary.
 - Keep both versions semantically equivalent, preserving evidence qualifiers,
   limitations, and technical detail. Neither language should be an abridged
   summary of the other. Source references may be shared after a pair when they
@@ -106,7 +115,8 @@ the user to confirm the bilingual format before proceeding.
 2. Keep the project under study read-only by default. Do not edit its source,
    configuration, dependencies, or tests. Do not install the project's dependencies
    or execute its builds, tests, examples, setup scripts, or application code unless
-   the user separately authorizes that work. Development commands and exercises are plans.
+   the user separately authorizes that work. Usage commands are instructions, not
+   executed results.
 3. Generated learning diagrams are an allowed artifact, not a source-code change.
    Resolve a permitted output location and obey any worktree requirement before
    writing them; see **Artifact location** below. Permission to draw does not waive
@@ -138,18 +148,15 @@ as needed. Search selectively; skip generated, vendored, and peripheral files.
 
 Default pacing:
 
-- Complete steps **1-10** in one autonomous walkthrough by default. Do not stop
+- Complete steps **1-4** in one autonomous walkthrough by default. Do not stop
   after a stage group, require a "full walkthrough" request, or ask the user to
   say "continue" before proceeding.
-- Organize the walkthrough as **1-3** (orientation), **4-6** (implementation),
-  **7-9** (design and practice), and **10** (self-check). Keep one consistent
-  example throughout.
-- Scale depth to the project's complexity and the user's goal. Keep sections
-  concise rather than deferring later stages to a follow-up.
-- Make **10** a non-interactive self-check with an answer key by default, so the
-  walkthrough can finish without another user reply. Interactive quizzing is opt-in.
-- Honor explicit requests for a shorter, focused, or step-by-step walkthrough;
-  the user can still jump to any topic.
+- Cover purpose, differentiation, usage, and architecture. Use a consistent usage
+  example for context, without adding a separate execution walkthrough.
+- Scale architectural depth to the project's complexity and the user's goal.
+  Finish after architecture with a concise recap and evidence limits, not more stages.
+- Honor explicit requests for a shorter, focused, or step-by-step explanation
+  within these four areas.
 - Do not pause for approval of a diagram or its style. A brief drawing plan is
   enough; proceed as part of the current section once the output location is valid.
 - Prefer concise explanations with source links over large code excerpts. Read
@@ -191,8 +198,8 @@ Find an actual example in the repository. Explain its prerequisites, inputs,
 configuration, commands or API calls, and expected output. Identify essential
 versus optional steps. Distinguish documented instructions from verified execution.
 
-Choose an example suitable for tracing later: an API call for a library, a command
-for a CLI, an interaction for a UI, or a request/job for a service. Do not run it yet.
+Use a concrete API call, CLI command, UI interaction, or service request to show
+realistic usage and expected results. Do not run it without separate authorization.
 
 ### 4. Architecture: What are the main moving parts?
 
@@ -201,86 +208,14 @@ and external dependencies. Distinguish logical modules from independently runnin
 processes, services, and deployment units. Separate startup from normal operation.
 
 Follow **Architecture output reference** rather than a terse component inventory.
-Start each substantial concept with **In simple words**, then a focused diagram
-when useful, mechanisms and consequences, and inspected code pointers. Separate
-context, internal organization and runtime execution; use multiple subsections
-when the target needs them.
+Start each substantial concept with **In simple words**, then explain responsibilities
+and relationships with a focused diagram when useful and inspected source citations.
+Distinguish system context, logical organization, and process/deployment boundaries;
+use multiple subsections when the target needs them.
 
-Map components to their implementation. Do not equate a directory tree or an
-import graph with runtime architecture. Apply the diagram policy when a visual
-would make boundaries and interactions easier to understand.
-
-### 5. Code map: Where should the user look?
-
-Provide a selective map of:
-
-- Entry points and startup/dependency wiring.
-- Public APIs and core implementation.
-- Configuration, persistence, and external integrations.
-- Tests, examples, and relevant developer documentation.
-
-For each important path, state its responsibility and when to read it. Identify
-generated code, boilerplate, and peripheral areas that can initially be ignored.
-Organize by responsibility, not alphabetically or by listing every directory.
-
-### 6. Execution: How does one real workflow run?
-
-Trace the example from step 3 through actual functions and files, from entry point
-to final result. Show the important calls in execution order, data passed between
-them, transformations, state changes, external calls, and significant failure paths.
-Include asynchronous boundaries, retries, or cancellation when they affect meaning.
-Separate one-time setup from per-operation work and skip trivial helpers.
-
-Find a relevant test and explain what it verifies and leaves unverified. Use a
-sequence or data-flow diagram when it makes this trace clearer, then connect its
-steps back to the cited code. This is normally the highest-value deep dive.
-
-### 7. Design: Why is the code structured this way?
-
-Identify the 3-5 most important abstractions and invariants, with implementation
-and test references. Explain which architectural decisions enable the differences
-from step 2 and what costs or constraints they introduce.
-
-Distinguish decisions essential to the goals from apparently incidental choices.
-Separate documented rationale from inference; do not attribute motives to authors
-without evidence. Explain what a contributor could accidentally break.
-
-### 8. Development: How can it be built, run, and verified?
-
-Identify required languages/runtimes, key dependencies, environment configuration,
-and documented or scripted build/run/test commands. Specify the working directory
-for commands. Find the smallest useful test target for the workflow already explored.
-
-Explain external services, special test setup, relevant CI checks, and likely
-setup obstacles supported by evidence. Instructions only: do not execute them yet.
-If execution is later authorized, follow repository restore/build requirements.
-
-For adoption-focused requests, also briefly check the license, supported platforms,
-release activity, and maintenance signals, with sources and dates where relevant.
-
-### 9. Practice: What should the user read and try first?
-
-Recommend 5-8 files or symbols in a learning/dependency-aware order. For each,
-state what to learn and which sections matter. Prefer specific symbols or ranges
-over asking the user to read an enormous file in full.
-
-Suggest one small, low-risk behavior change. Predict affected files, components
-that should remain unchanged, invariants to preserve, and validation tests.
-Plan only; do not edit. Avoid broad refactors as a first learning exercise.
-
-### 10. Understanding check: Can the user reason about it?
-
-By default, finish with a non-interactive self-check: provide five questions
-covering purpose, architecture, execution, and trade-offs, including a "what happens
-if...?" failure scenario and a "where would you change...?" feature scenario.
-Put a concise, source-backed answer key after the questions so the user can try
-them before reading the answers. Do not wait for a response or invent learner
-answers; presenting a self-check does not establish mastery.
-
-Only when the user explicitly requests an interactive check, ask the questions
-one at a time and withhold each answer until the user responds. Evaluate replies
-against the inspected code. If the user prefers to explain the project back,
-correct what is wrong, oversimplified, or missing with source references.
+Cite relevant implementation beside architecture claims without creating a separate
+file tour. Do not equate a directory tree or an import graph with runtime architecture.
+Apply the diagram policy when a visual clarifies boundaries and interactions.
 
 ## Diagrams: optional explanatory visuals
 
@@ -290,10 +225,10 @@ useful without diagram tooling; use prose and tables when drawing is unavailable
 
 ### Decide when and what to draw
 
-Use a diagram when relationships, boundaries, order, state, or data movement are
-harder to understand in prose. Prefer a table or paragraph for simple lists and
-comparisons. One architecture overview and one focused execution diagram are
-often enough; fewer are appropriate when the project is simple.
+Use a diagram when relationships, boundaries, state, or data movement are harder
+to understand in prose. Prefer a table or paragraph for simple lists and comparisons.
+Choose an architecture overview and focused boundary or subsystem views only where
+they help the explanation; fewer are appropriate when the project is simple.
 
 | Learning need | Likely visual type |
 | --- | --- |
@@ -366,7 +301,7 @@ Before finishing the walkthrough, verify:
 
 - Architecture output follows the bundled example's teaching pattern, with depth
   adapted to the target and no imported Paseo facts or fixed chapter quota.
-- The requested scope is covered: steps **1-10** by default, without stopping
+- The requested scope is covered: steps **1-4** by default, without stopping
   for routine pacing approvals. Any blocked work is explicitly identified.
 - The response answers the user's actual goal at an appropriate depth.
 - Output follows the English-first bilingual layout, including the table-specific
@@ -375,11 +310,12 @@ Before finishing the walkthrough, verify:
 - Markdown tables keep each row on one physical source line, with valid header
   delimiters and consistent column counts; translations stay within their cells.
 - Differentiation is explicit, evidence-backed, and includes trade-offs.
-- The architecture/code map and execution trace refer to inspected implementation.
+- Architecture claims and source citations refer to inspected implementation.
 - Unknowns, unrun commands, and documentation/code discrepancies are clear.
 - Any diagram uses an allowed output location and a format appropriate to the
   target viewer; evidence, source links, and unrun validation checks are clear.
-- The user has a concrete next reading target, question, or learning exercise.
+- The response ends with a concise recap and material limitations, not an invitation
+  to continue into more stages or complete exercises.
 
 ## Invocation examples
 
@@ -387,5 +323,5 @@ Before finishing the walkthrough, verify:
 /skill:learn-project "C:/src/InterestingProject"
 /skill:learn-project https://github.com/owner/project
 /skill:learn-project "C:/src/InterestingProject" Focus on plugins; I know TypeScript.
-/skill:learn-project "C:/src/InterestingProject" Goal: contribute.
+/skill:learn-project "C:/src/InterestingProject" Goal: understand the architecture.
 ```
