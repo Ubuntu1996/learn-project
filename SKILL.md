@@ -6,8 +6,8 @@ description: >-
   usage, architecture, code structure, execution paths, and design trade-offs.
   Default to bilingual explanations with English above the matching Chinese.
   Use for requests such as "help me learn this project", "explain this repository",
-  or "walk me through this codebase". Create diagrams when they improve understanding,
-  using the diagram-design skill with the approved default light / Minimal light style.
+  or "walk me through this codebase". Use clear explanations, code evidence, and
+  focused diagrams when useful, without a required diagram skill or renderer.
 ---
 
 # Learn a Project
@@ -15,35 +15,6 @@ description: >-
 Build a useful mental model, verify it through one real execution path, then test
 understanding with a small change plan. Do not attempt to summarize every file.
 This workflow does not require a pre-existing knowledge graph.
-
-## Prerequisites
-
-This skill requires [diagram-design](https://github.com/cathrynlavery/diagram-design).
-Before starting a project walkthrough, check the active host's available skills
-and installed skill directories. Reuse an existing installation without updating
-or overwriting it.
-
-If missing, install `diagram-design` automatically from the official repository
-using the active host's supported skill/plugin installer. Prefer its native
-marketplace when available. For hosts using the cross-agent installer:
-
-```text
-npx --yes skills add cathrynlavery/diagram-design --skill diagram-design --agent AGENT_ID --global --yes
-```
-
-Replace `AGENT_ID` with the active host's identifier from the installer's
-[supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
-Target only that host, at user scope, outside the project under study and this
-skill's installation directory. This workflow authorizes installing the prerequisite;
-do not ask again whether to install it, but honor required host approvals and
-filesystem permissions.
-
-Install the complete `skills/diagram-design/` tree, including its references,
-assets, and scripts, not just `SKILL.md`. Verify the installed files and refresh
-skill discovery as supported by the host before loading it. If installation or
-loading fails, report the specific blocker, including any required session restart,
-and continue useful analysis with prose/tables. Do not claim the skill is available
-or substitute another diagram renderer.
 
 ## Default context
 
@@ -99,8 +70,6 @@ the user to confirm the bilingual format before proceeding.
    configuration, dependencies, or tests. Do not install the project's dependencies
    or execute its builds, tests, examples, setup scripts, or application code unless
    the user separately authorizes that work. Development commands and exercises are plans.
-   Installing the prerequisite skill as described in **Prerequisites** is allowed
-   outside the project under study.
 3. Generated learning diagrams are an allowed artifact, not a source-code change.
    Resolve a permitted output location and obey any worktree requirement before
    writing them; see **Artifact location** below. Permission to draw does not waive
@@ -270,11 +239,11 @@ one at a time and withhold each answer until the user responds. Evaluate replies
 against the inspected code. If the user prefers to explain the project back,
 correct what is wrong, oversimplified, or missing with source references.
 
-## Diagrams: standing permission and required workflow
+## Diagrams: optional explanatory visuals
 
-The user has explicitly authorized the agent to decide when diagrams would help
-during project learning. Create them when useful; do not merely recommend drawing
-one and ask for permission. Do not produce a diagram for every section by default.
+Use a diagram when it improves understanding, not to satisfy a section quota.
+No external diagram skill is part of this workflow. A walkthrough must remain
+useful without diagram tooling; use prose and tables when drawing is unavailable.
 
 ### Decide when and what to draw
 
@@ -298,42 +267,24 @@ quantitative scores to fill a layout. Label inferred relationships and distingui
 logical organization from runtime/deployment facts. Keep node-to-code references
 and explanations of meaningful omissions in the accompanying response or notes.
 
-### Use diagram-design, not an alternate renderer
+### Formats and validation
 
-1. Ensure `diagram-design` is available using **Prerequisites**, installing it if
-   missing, then read its `SKILL.md` before drawing. Resolve that skill's references,
-   assets, and scripts relative to **its** directory, not this one. If installation
-   or loading is blocked, report the limitation and continue with prose/tables; do
-   not silently substitute Mermaid, ASCII art, or another renderer.
-2. Use the **shipped default light style** and **Minimal light** variant,
-   `assets/template.html`, unless the user explicitly requests a different style,
-   variant, or profile. This choice is already approved for every learning project.
-3. These user-approved preferences override the first-time style-guide gate and
-   pre-drawing confirmation pause. Do not ask about branding, customization, keeping
-   defaults, theme selection, drawing permission, or saving/loading a profile.
-   Never rewrite the installed skill, templates, style guide, saved profiles, or
-   project `.diagram-design` markers merely to apply these defaults. Do not silently
-   substitute a previously selected custom profile for the requested shipped default.
-4. Read the current style guide and the chosen visual-type reference. Also read
-   the semantic-pattern and output-size guidance when applicable. Use the verified
-   shipped defaults in the generated artifact, not unverified legacy example colors.
-   State the type, size, and major simplifications briefly, then proceed without
-   waiting for plan approval. Choose the layout and size when unspecified.
-5. Preserve all diagram-design quality requirements: complexity budgets, meaningful
-   grouping, readable typography, restrained accents, connector geometry, label
-   spacing, and the accessible SVG title/description contract. Split overview and
-   detail rather than shrinking text or cramming in every file.
-6. Produce static, self-contained HTML with inline SVG by default. No unnecessary
-   animation, dark/editorial variants, or extra exports. Only produce PNG or standalone
-   SVG exports when requested, following diagram-design's export reference.
-7. Run the diagram-design taste gate and its `scripts/self_check.py` on the generated
-   HTML. Run applicable geometry/skin validators exposed by its checkout as instructed.
-   Inspect the rendered result when tooling is available. These checks may use existing
-   installed diagram tooling; they do not authorize running the project under study or
-   installing new dependencies. Fix failures and disclose any blocked/unrun checks.
-8. Return the artifact's exact path/link, its main takeaway, source references, and
-   meaningful simplifications. Never claim rendering or validation succeeded without
-   observing it. Style approval does not waive accessibility, validation, or evidence.
+- Use formats the target viewer supports and tools already available. No fixed
+  renderer, style, template, or export pipeline is required. Do not install diagram
+  tooling without separate user authorization.
+- For Markdown output, use supported inline diagram markup or relative image links
+  with meaningful alt text. Link other artifact formats instead of treating them
+  as images. Separate source files are optional; no HTML/SVG pairing is required.
+- Keep figures readable and accessible: meaningful labels, legible text, clear
+  boundaries and arrow meanings, and sufficient contrast. Split overview and detail
+  rather than shrinking text or cramming in every component.
+- Check syntax, local links, and rendering with existing safe tooling when available.
+  Report only observed results and disclose blocked or unrun checks. Do not run
+  project code merely to validate a figure or claim rendering succeeded unseen.
+- Return an artifact's exact path/link when one was created, its main takeaway,
+  source references, and meaningful simplifications. If drawing, export, or preview
+  is unavailable, retain the prose/tables and any working source links; do not leave
+  broken images or block the walkthrough.
 
 ### Artifact location
 
@@ -342,10 +293,10 @@ and explanations of meaningful omissions in the accompanying response or notes.
   permitted task directory. If workspace rules require a worktree, create the new
   task worktree before the first write and place artifacts there, never in the original
   checkout. Reuse that task worktree for follow-ups according to those rules.
-- Do not put outputs in a general workspace, this skill's installation directory,
-  the diagram-design installation, or an unrelated repository. Do not overwrite
-  unrelated artifacts; use descriptive filenames such as `architecture.html` or
-  `request-flow.html` within the task's output area.
+- Do not put outputs in a general workspace, installed skill directories, or an
+  unrelated repository. Do not overwrite unrelated artifacts; choose descriptive
+  names appropriate to the format, such as `architecture.svg` or `request-flow.mmd`,
+  within the task's output area.
 - For a URL-only request, a non-Git location subject to worktree rules, or another
   unresolved output restriction, ask only the essential location/permission question.
   Continue useful read-only analysis while the location is unresolved. Do not use
@@ -374,8 +325,8 @@ Before finishing the walkthrough, verify:
 - Differentiation is explicit, evidence-backed, and includes trade-offs.
 - The architecture/code map and execution trace refer to inspected implementation.
 - Unknowns, unrun commands, and documentation/code discrepancies are clear.
-- Any diagram used diagram-design, the approved default style unless overridden,
-  an allowed output location, and the required quality/validation checks.
+- Any diagram uses an allowed output location and a format appropriate to the
+  target viewer; evidence, source links, and unrun validation checks are clear.
 - The user has a concrete next reading target, question, or learning exercise.
 
 ## Invocation examples

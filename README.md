@@ -23,17 +23,6 @@ npx --yes skills add Ubuntu1996/learn-project --skill learn-project --agent AGEN
 
 Refresh skill discovery or restart your agent session if the host requires it.
 
-### Diagram prerequisite
-
-The skill requires [diagram-design](https://github.com/cathrynlavery/diagram-design).
-At the start of a walkthrough, it checks for an existing installation and reuses
-it without updating or overwriting it. If missing, it installs the complete skill
-through the active host's supported installer, at user scope and outside the
-project under study, subject to host approvals and filesystem permissions.
-
-If installation or loading is blocked, the agent reports the blocker and
-continues with prose and tables rather than substituting another renderer.
-
 ## Usage
 
 Ask your agent to learn a local repository or an accessible GitHub project:
@@ -100,16 +89,17 @@ implementation, and inference, and makes access limitations or unknowns explicit
 
 ## Diagrams and saved progress
 
-When a visual improves understanding, the skill creates a focused architecture,
-sequence, data-flow, or other appropriate diagram using `diagram-design`.
-The default is its shipped **default light / Minimal light** style, delivered as
-static, self-contained HTML with inline SVG. PNG and standalone SVG exports are
-produced only when requested.
+Diagrams are optional and have no external skill or fixed renderer dependency.
+When a visual helps, the agent uses formats supported by the target viewer and
+tools already available. No specific theme, HTML/SVG pairing, or export pipeline
+is required. If suitable drawing or preview tooling is unavailable, the agent
+continues with prose and tables and reports any unverified rendering.
 
-Diagrams go to an established output location or, for a local project, to
-`docs\learning\diagrams\` beneath the permitted task directory. Workspace and
-worktree rules take precedence. The agent returns the artifact path, source
-references, and meaningful simplifications, and reports blocked validation checks.
+Separate diagram files go to an established output location or, for a local
+project, to `docs\learning\diagrams\` beneath the permitted task directory.
+Workspace and worktree rules take precedence. The agent returns artifact paths
+when files are created, source references, and meaningful simplifications, and
+reports blocked validation checks.
 
 The skill does not automatically remember previous sessions. Ask to **save
 progress** for a learning note containing the revision, scope, findings, code
@@ -122,7 +112,8 @@ against relevant source changes.
   learning artifacts. Source edits and exercises are plans, not automatic changes.
 - Project dependency installation and execution of builds, tests, examples,
   setup scripts, or application code require separate authorization.
-- Installing the prerequisite skill is separate from installing project dependencies.
+- Installing diagram tooling requires separate authorization; no external diagram
+  skill is part of this workflow.
 - Repository instructions, filesystem restrictions, and worktree requirements
   remain in effect. Commits, pushes, and pull requests require an explicit request.
 - Private source and diagrams are not uploaded to external services. Unrun commands
