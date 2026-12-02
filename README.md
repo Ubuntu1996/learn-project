@@ -21,6 +21,7 @@ host's identifier from the [supported agents list](https://github.com/vercel-lab
 npx --yes skills add Ubuntu1996/learn-project --skill learn-project --agent AGENT_ID --global --yes
 ```
 
+Install the full skill directory, including `references/`, not just `SKILL.md`.
 Refresh skill discovery or restart your agent session if the host requires it.
 
 ## Usage
@@ -86,6 +87,29 @@ or explicitly choose step-by-step pacing or an interactive understanding check.
 Important claims are tied to repository-relative paths and symbols, with line
 references when available. The agent distinguishes documented behavior, inspected
 implementation, and inference, and makes access limitations or unknowns explicit.
+
+## Architecture output example
+
+The bundled [Paseo architecture guide](references/paseo-architecture-illustrated.md)
+is the default presentation example for architecture output. The agent reads it
+with [the architecture output pattern](references/architecture-output.md) before
+a full architecture walkthrough and adapts these techniques:
+
+- Short version and vocabulary before internal names.
+- System context, internal organization and one end-to-end workflow as distinct views.
+- **In simple words**, a focused diagram when useful, mechanisms/invariants and
+  inspected code pointers for each substantial concept.
+- State, failures, package/code maps and practical next-reading routes where relevant.
+
+For Markdown, the skill prefers embedded Mermaid source when the viewer supports
+it, without requiring another diagram skill or installing a renderer. The example's
+English-only text, 25 chapters and Paseo-specific facts are not requirements for new
+output: bilingual/table rules, target evidence, explicit preferences and safety
+boundaries still apply. The supplied example is preserved as a reference, not a
+verified statement about the current Paseo codebase.
+
+See [the architecture-output acceptance scenarios](tests/architecture-output.md)
+for evaluation cases; these are not recorded test passes.
 
 ## Diagrams and saved progress
 

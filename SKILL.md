@@ -32,6 +32,28 @@ This workflow does not require a pre-existing knowledge graph.
 - For a large monorepo, give a brief whole-project orientation and choose one
   relevant package or workflow for depth. State that scope.
 
+## Architecture output reference
+
+For a full walkthrough or an architecture-focused explanation, read
+[the architecture output pattern](references/architecture-output.md) and
+[the Paseo architecture example](references/paseo-architecture-illustrated.md)
+in full before outlining, unless already read in the current context. Resolve
+these paths relative to this skill's directory. Short follow-ups do not require
+a full guide or rereading the entire example.
+
+Use the example's outside-in teaching style: a short version and vocabulary,
+system context, internal organization, one complete workflow, focused subsystem
+explanations, then relevant state, failures, code maps and next-reading routes.
+Start substantial concepts with **In simple words**, explain mechanisms and
+consequences, and keep useful diagrams and inspected code pointers beside the text.
+
+This is a presentation reference, not evidence about the target or a fixed
+25-chapter template. Do not copy Paseo facts, paths, commands or security claims.
+Preserve the English-first bilingual layout, table-specific formatting, requested
+scope and all other evidence/safety rules. Prefer supported inline Mermaid for
+Markdown architecture output; no external diagram skill or tool installation is
+required.
+
 ## Output language and layout
 
 By default, write learning output in **English-first, Chinese-below pairs**, using
@@ -163,6 +185,12 @@ Explain runtime components, responsibilities, communication, state ownership,
 and external dependencies. Distinguish logical modules from independently running
 processes, services, and deployment units. Separate startup from normal operation.
 
+Follow **Architecture output reference** rather than a terse component inventory.
+Start each substantial concept with **In simple words**, then a focused diagram
+when useful, mechanisms and consequences, and inspected code pointers. Separate
+context, internal organization and runtime execution; use multiple subsections
+when the target needs them.
+
 Map components to their implementation. Do not equate a directory tree or an
 import graph with runtime architecture. Apply the diagram policy when a visual
 would make boundaries and interactions easier to understand.
@@ -269,6 +297,10 @@ and explanations of meaningful omissions in the accompanying response or notes.
 
 ### Formats and validation
 
+- For Markdown architecture output, prefer fenced `mermaid` diagrams when supported
+  by the target viewer, as in the bundled example. Honor explicit format choices.
+  Write the source directly; this preference does not authorize installing renderers
+  or invoking other diagram skills. Retain prose and report unverified rendering.
 - Use formats the target viewer supports and tools already available. No fixed
   renderer, style, template, or export pipeline is required. Do not install diagram
   tooling without separate user authorization.
@@ -317,6 +349,8 @@ Do not silently reuse a stale architecture explanation or diagram as current evi
 
 Before finishing the walkthrough, verify:
 
+- Architecture output follows the bundled example's teaching pattern, with depth
+  adapted to the target and no imported Paseo facts or fixed chapter quota.
 - The requested scope is covered: steps **1-10** by default, without stopping
   for routine pacing approvals. Any blocked work is explicitly identified.
 - The response answers the user's actual goal at an appropriate depth.
