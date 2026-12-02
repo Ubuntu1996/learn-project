@@ -1,12 +1,12 @@
 # Learn a Project
 
 An agent skill that helps software engineers understand unfamiliar repositories
-through evidence-based walkthroughs of their purpose, alternatives, usage,
-architecture, execution paths, and design trade-offs.
+through evidence-based walkthroughs of their **purpose, differentiation, usage,
+and architecture**.
 
-Instead of summarizing every file, it builds a mental model around one real
-workflow and connects explanations to inspected code. No pre-existing knowledge
-graph is required.
+Instead of summarizing every file, it explains realistic usage, project boundaries,
+and component responsibilities with inspected source evidence. No pre-existing
+knowledge graph is required.
 
 ## Installation
 
@@ -31,7 +31,7 @@ Ask your agent to learn a local repository or an accessible GitHub project:
 ```text
 Help me learn the project at D:\src\InterestingProject.
 Explain https://github.com/owner/project. Focus on its plugin architecture.
-Walk me through D:\src\InterestingProject. I know TypeScript and want to contribute.
+Walk me through D:\src\InterestingProject. I know TypeScript and want to understand its architecture.
 ```
 
 For hosts that support `/skill:` invocation:
@@ -39,20 +39,20 @@ For hosts that support `/skill:` invocation:
 ```text
 /skill:learn-project "D:\src\InterestingProject"
 /skill:learn-project https://github.com/owner/project
-/skill:learn-project "D:\src\InterestingProject" Goal: contribute.
+/skill:learn-project "D:\src\InterestingProject" Goal: understand the architecture.
 ```
 
 You can specify your background, focus, language preference, or time budget.
 For a large monorepo, the agent gives a whole-project orientation and selects a
-relevant package or workflow for a deeper look.
+relevant package or use case for architectural depth.
 
 ## Output format
 
 Learning reports are bilingual by default: **English on top, matching Simplified
 Chinese directly below**, paired by heading, paragraph, or list item. This applies
-to all stages, including self-check questions and the answer key, not just the
-final summary. The agent does not produce side-by-side language columns or two
-separate full reports.
+throughout all four learning areas, including captions and source explanations,
+not just the final summary. The agent does not produce side-by-side language
+columns or two separate full reports.
 
 For example, a paired explanation looks like this:
 
@@ -61,28 +61,45 @@ This command validates a configuration file and reports errors.
 这个命令会校验配置文件，并报告错误。
 ```
 
-Tables stack translations within the same cell; diagrams stack human-readable
-labels and pair captions. Code, commands, identifiers, paths, URLs, and literal
-output stay unchanged and are shared rather than duplicated between languages.
-Explicit language or layout requests override the default; simply writing your
-prompt in English or Chinese does not.
+Markdown tables keep each row on **one physical source line**, with English and
+Chinese in the same cell separated by `<br>`. Never split a cell across source
+lines or add separate translation rows. Keep the header delimiter row intact,
+maintain consistent column counts, and escape literal `|` characters as `\|`.
+For example:
+
+```markdown
+| Component<br>组件 | Responsibility<br>职责 |
+| --- | --- |
+| Parser<br>解析器 | Validates input.<br>校验输入。 |
+```
+
+If the renderer does not support `<br>`, use `English / 中文` within the same cell
+instead of inserting actual newlines. Code-only cells stay unchanged.
+
+Diagrams stack human-readable labels and pair captions. Code, commands,
+identifiers, paths, URLs, and literal output stay unchanged and are shared rather
+than duplicated between languages. Explicit language or layout requests override
+the default; simply writing your prompt in English or Chinese does not.
 
 ## Learning flow
 
 | Stage | Topics |
 | --- | --- |
-| 1-3: Orientation | Purpose, evidence-backed comparisons with alternatives, and a realistic usage example. |
-| 4-6: Implementation | Runtime architecture, a selective code map, and an execution trace of that same example. |
-| 7-9: Design and practice | Abstractions and invariants, build/run/test instructions, a reading order, and a small change plan. |
-| 10: Understanding check | Five self-check questions with a separate answer key; interactive quizzing only when requested. |
+| 1. Purpose | The problem, audience, core capabilities and scope. |
+| 2. Differentiation | Evidence-backed comparisons with relevant alternatives. |
+| 3. Usage | A realistic example, its prerequisites, inputs and expected results. |
+| 4. Architecture | System context, component responsibilities, boundaries, interactions and state ownership. |
 
-By default, the agent completes **all stages (1-10)** in one walkthrough without
-waiting for follow-up prompts. There are no stage-by-stage approval gates: you do
-not need to say `continue` or request a **full walkthrough**. Stage 10 includes
-questions and a separate answer key so it does not wait for your replies.
+By default, the agent completes **all four stages (1-4)** in one walkthrough without
+waiting for follow-up prompts. You do not need to say `continue` or request a
+**full walkthrough**. The workflow ends after architecture with a concise recap
+and evidence limits.
 
-You can still request a shorter or focused walkthrough, jump directly to a topic,
-or explicitly choose step-by-step pacing or an interactive understanding check.
+There are no additional code-map, execution-trace, design-review, development,
+practice or understanding-check stages, appendices or quizzes. Source citations
+and brief component-interaction explanations remain part of architecture.
+You can still request a shorter or focused answer or explicitly choose step-by-step
+pacing within the requested scope.
 
 Important claims are tied to repository-relative paths and symbols, with line
 references when available. The agent distinguishes documented behavior, inspected
@@ -91,15 +108,17 @@ implementation, and inference, and makes access limitations or unknowns explicit
 ## Architecture output example
 
 The bundled [Paseo architecture guide](references/paseo-architecture-illustrated.md)
-is the default presentation example for architecture output. The agent reads it
-with [the architecture output pattern](references/architecture-output.md) before
-a full architecture walkthrough and adapts these techniques:
+is the presentation example for architecture output. The agent reads
+[the architecture output pattern](references/architecture-output.md) and relevant
+architecture sections of the example, adapting these techniques:
 
 - Short version and vocabulary before internal names.
-- System context, internal organization and one end-to-end workflow as distinct views.
-- **In simple words**, a focused diagram when useful, mechanisms/invariants and
-  inspected code pointers for each substantial concept.
-- State, failures, package/code maps and practical next-reading routes where relevant.
+- System context, logical organization and process/deployment boundaries as distinct views.
+- **In simple words**, a focused diagram when useful, component responsibilities
+  and relationships, and inspected source citations.
+- Relevant state, dependencies and failure boundaries within the architecture.
+
+The example's broader curriculum does not extend this skill beyond the four areas.
 
 For Markdown, the skill prefers embedded Mermaid source when the viewer supports
 it, without requiring another diagram skill or installing a renderer. The example's
@@ -133,7 +152,7 @@ against relevant source changes.
 ## Safety boundaries
 
 - The project under study stays read-only by default, apart from permitted
-  learning artifacts. Source edits and exercises are plans, not automatic changes.
+  learning artifacts. Source changes are not part of this workflow.
 - Project dependency installation and execution of builds, tests, examples,
   setup scripts, or application code require separate authorization.
 - Installing diagram tooling requires separate authorization; no external diagram
