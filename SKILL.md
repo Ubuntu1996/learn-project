@@ -72,9 +72,9 @@ the user to confirm the bilingual format before proceeding.
 
 - Outside Markdown tables, put each English heading, paragraph, or list item first,
   with its matching Chinese translation immediately below. Use Markdown paragraph
-  breaks or `<br>` so pairs render vertically, including within list items. Do
-  not use side-by-side bilingual columns or a complete English report followed
-  by a Chinese report.
+  breaks (and indented continuation paragraphs inside list items) so pairs render
+  vertically without raw HTML. Do not use side-by-side bilingual columns or a
+  complete English report followed by a complete Chinese report.
 - Apply this throughout **all four stages**, including progress updates, caveats,
   figure captions, source explanations, and saved learning notes. Do not translate
   only the final summary.
@@ -82,22 +82,33 @@ the user to confirm the bilingual format before proceeding.
   limitations, and technical detail. Neither language should be an abridged
   summary of the other. Source references may be shared after a pair when they
   support both versions.
-- **In Markdown tables, preserve table syntax instead of applying prose line
-  pairing.** Keep each header/data row on **one physical source line**. Put English
-  and Chinese in the same prose cell as `English<br>中文`; never insert literal
-  newlines or blank lines inside a row, or add separate translation rows. Do not
-  create separate English and Chinese columns.
-  Keep the delimiter row immediately after the header, with the same column
-  count as every data row. Leave delimiter cells such as `---` unchanged and
-  escape literal pipes as `\|`, including those in inline code.
-  Leave code-only cells unchanged. If the renderer does not support `<br>`, use
-  `English / 中文` within the same cell; valid table structure takes precedence
-  over vertical language stacking.
+- **In Markdown tables, use pure Markdown only—never use `<br>`, `<br/>`, or raw
+  HTML inside table cells or headers.** Some Markdown viewers convert `<br>` into
+  a literal newline before parsing tables, breaking the entire table into raw `|`
+  text.
+  By default, pair each table locally as **two separate Markdown tables**: put
+  the English table first, followed by a blank line and the matching Simplified
+  Chinese table immediately below it. Keep identical column counts, row order,
+  and meaning in both tables, and keep code, identifiers, paths, commands, URLs,
+  and versions unchanged.
+  Keep every header, delimiter, and data row on **one physical source line**;
+  never insert literal newlines inside a row, alternate English and Chinese rows
+  within one table, or add side-by-side language columns. Keep each delimiter row
+  (`| --- | ... |`) immediately after its header with the exact same column count
+  as every data row, and escape literal pipes as `\|` (including inside inline
+  code).
+  If the user explicitly requests a single combined bilingual table, join English
+  and Chinese within the same cell using ` / ` on one line—still never `<br>` or
+  literal newlines.
 
   ```markdown
-  | Component<br>组件 | Responsibility<br>职责 |
+  | Component | Responsibility |
   | --- | --- |
-  | Parser<br>解析器 | Validates input.<br>校验输入。 |
+  | Parser | Validates input. |
+
+  | 组件 | 职责 |
+  | --- | --- |
+  | 解析器 | 校验输入。 |
   ```
 - In diagrams, stack human-readable English labels above their Chinese
   translations and pair captions likewise. Expand the layout or split a diagram
@@ -307,8 +318,9 @@ Before finishing the walkthrough, verify:
 - Output follows the English-first bilingual layout, including the table-specific
   rules or any explicit override. Both versions preserve the same meaning,
   evidence, and caveats.
-- Markdown tables keep each row on one physical source line, with valid header
-  delimiters and consistent column counts; translations stay within their cells.
+- Markdown tables contain no `<br>` or raw HTML line breaks, keep each row on one
+  physical source line with valid header delimiters and consistent column counts,
+  and use paired English-above-Chinese tables by default.
 - Differentiation is explicit, evidence-backed, and includes trade-offs.
 - Architecture claims and source citations refer to inspected implementation.
 - Unknowns, unrun commands, and documentation/code discrepancies are clear.

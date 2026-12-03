@@ -61,20 +61,27 @@ This command validates a configuration file and reports errors.
 这个命令会校验配置文件，并报告错误。
 ```
 
-Markdown tables keep each row on **one physical source line**, with English and
-Chinese in the same cell separated by `<br>`. Never split a cell across source
-lines or add separate translation rows. Keep the header delimiter row intact,
-maintain consistent column counts, and escape literal `|` characters as `\|`.
+Markdown tables use **pure Markdown only**—never `<br>` or raw HTML inside cells
+or headers, because some viewers expand `<br>` into real newlines before table
+parsing and break the table. By default, each table is paired locally as an
+**English table on top and a matching Simplified Chinese table directly below**,
+with every row kept on **one physical source line**, intact header delimiters,
+consistent column counts, and literal `|` characters escaped as `\|`.
 For example:
 
 ```markdown
-| Component<br>组件 | Responsibility<br>职责 |
+| Component | Responsibility |
 | --- | --- |
-| Parser<br>解析器 | Validates input.<br>校验输入。 |
+| Parser | Validates input. |
+
+| 组件 | 职责 |
+| --- | --- |
+| 解析器 | 校验输入。 |
 ```
 
-If the renderer does not support `<br>`, use `English / 中文` within the same cell
-instead of inserting actual newlines. Code-only cells stay unchanged.
+If you explicitly request a single combined bilingual table, the agent joins
+English and Chinese in the same cell with ` / ` on one line instead of `<br>` or
+newlines. Code, commands, identifiers, paths, URLs, and versions stay unchanged.
 
 Diagrams stack human-readable labels and pair captions. Code, commands,
 identifiers, paths, URLs, and literal output stay unchanged and are shared rather
