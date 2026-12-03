@@ -93,10 +93,13 @@ rendering. Do not install tools automatically or block the walkthrough on a diag
   Simplified Chinese unless explicitly overridden. Translate human-readable labels
   and captions, not identifiers, code, paths or executable commands. Do not generate
   separate English and Chinese copies of the entire guide or diagram source.
-- Markdown table rows stay on one physical source line. Pair languages within a
-  cell as `English<br>中文`, or `English / 中文` if line-break markup is unsupported.
-  Do not add a separate translation row, break a cell across source lines, translate
-  delimiter rows or change column counts. Escape literal pipes when needed.
+- Markdown tables use pure Markdown only—never `<br>`, `<br/>`, or raw HTML in
+  table cells or headers. Pair each table locally as an English table above its
+  matching Simplified Chinese table, separated by a blank line. Keep every row on
+  one physical source line with intact delimiter rows, matching column counts, and
+  escaped literal pipes (`\|`). Never insert literal newlines inside a row, add
+  alternating translation rows inside one table, or create language columns. Use
+  `English / 中文` in the same cell only if a single table is explicitly requested.
 - Adapt all facts, file paths, numbers, commands, state machines, protocol names and
   security claims to the inspected target. Do not execute the example's commands or
   inspect an unrelated Paseo checkout merely because it appears in the example.

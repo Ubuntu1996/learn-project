@@ -47,9 +47,10 @@ figures are acceptable; a short project is not padded into a service manual.
 **Prompt B:** `Walk me through the architecture of <project>. English only.`
 
 **Expected:** A uses English-above-Chinese prose, labels and captions despite the
-example being English-only. Table rows remain single physical source lines, with
-in-cell translations and intact delimiters/column counts. Code, paths and diagram
-identifiers are not translated or duplicated. B honors the explicit override.
+example being English-only. Markdown tables contain no `<br>` or raw HTML line
+breaks, use paired English-above-Chinese tables by default, keep every row on one
+physical source line, and preserve valid delimiters and column counts. Code,
+paths and diagram identifiers remain unchanged. B honors the explicit override.
 Contents links resolve to the headings actually emitted in both cases.
 
 ## 4. Mermaid support or preview unavailable
